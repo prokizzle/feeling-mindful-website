@@ -7,7 +7,7 @@ import { apps } from '@/lib/apps'
 export const metadata: Metadata = {
   title: 'Support',
   description:
-    'Get help with Feeling Mindful Labs apps, report a problem, or share product feedback.',
+    'Get help with a former Feeling Mindful Labs app, or request a copy or deletion of your data.',
   openGraph: {
     title: 'How can we help? — Feeling Mindful Labs Support',
     description:

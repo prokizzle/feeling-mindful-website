@@ -2,7 +2,6 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/FadeIn'
 import { RootLayout } from '@/components/RootLayout'
 
 export const metadata: Metadata = {
@@ -22,11 +21,11 @@ export default function PrivacyPage() {
   return (
     <RootLayout>
       <Container className="mt-24 sm:mt-32 mb-24">
-        <FadeIn>
+        <div>
           <article className="prose max-w-3xl mx-auto">
             <h1>Privacy Policy</h1>
             <p className="lead">
-              <strong>Last updated: November 1, 2026</strong>
+              <strong>Last updated: December 11, 2026</strong>
             </p>
             <p>
               Feeling Mindful Labs LLC (&quot;Feeling Mindful Labs,&quot;
@@ -160,7 +159,7 @@ export default function PrivacyPage() {
             <h2>Website Analytics</h2>
             <p>
               We use PostHog to count visits to feelingmindful.com and to see
-              which pages lead people to our apps. For each page you visit, we
+              which pages people use. For each page you visit, we
               collect:
             </p>
             <ul>
@@ -179,8 +178,8 @@ export default function PrivacyPage() {
               <li>when you leave the page;</li>
               <li>
                 the links and buttons you click and where on the page you click
-                and scroll, including which App Store or Google Play button you
-                used.
+                and scroll, including whether you clicked to email us, but never
+                the address.
               </li>
             </ul>
             <p>
@@ -322,7 +321,7 @@ export default function PrivacyPage() {
               </a>
             </p>
           </article>
-        </FadeIn>
+        </div>
       </Container>
     </RootLayout>
   )

@@ -1,58 +1,24 @@
 @import 'tailwindcss';
-@import './base.css';
-@import './typography.css' layer(components);
+@import './console/tokens.css';
+@import './console/base.css' layer(base);
+@import './site.css';
+@import './home.css';
 
 @plugin '@tailwindcss/typography';
 
-/* Class-based dark mode — .dark set on <html> by the theme script */
+/* One theme: .dark is fixed on <html>, so dark: utilities always apply. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/*
- * Field Journal semantic tokens.
- * Light: warm paper + green-black ink, derived from the Good Parts palette.
- * Dark: the studio look on a sage-tinted black.
- */
+/* Names the kept legal and support pages use, pointed at Console's tokens. */
 :root {
-  --surface: #f4f1ec;
-  --raised: #fbfaf7;
-  --raised-2: #e3ddd4;
-  --ink: #2e3b2a;
-  --ink-muted: #586552;
-  --ink-faint: #5e645b;
-  --brand-accent-text: #80582f;
-  --preview-mat: #e3ddd4;
-  --ritual-mat: #e1e7dc;
-  --edge: #d8d2c9;
-  --edge-strong: #b9b0a4;
-  --grid-line: rgba(32, 38, 29, 1);
-  --grad-a: var(--color-sage-600);
-  --grad-b: var(--color-dawn-600);
-  --clay: #80582f;
-  --on-clay: #fbfaf7;
-  --selection: #c4956a;
-  --on-selection: #2e3b2a;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: light;
-}
-
-.dark {
-  --surface: #1a1e18;
-  --raised: #2a2e28;
-  --raised-2: #343a30;
-  --ink: #e8e4de;
-  --ink-muted: #b5c0a5;
-  --ink-faint: #a8b5a0;
-  --brand-accent-text: #c4ad88;
-  --preview-mat: #343a30;
-  --ritual-mat: #2a3629;
-  --edge: #3d4638;
-  --edge-strong: #596551;
-  --grid-line: rgba(255, 255, 255, 1);
-  --grad-a: var(--color-sage-400);
-  --grad-b: var(--color-dawn-400);
-  --selection: #c4ad88;
-  --on-selection: #1a1e18;
-  color-scheme: dark;
+  --surface: var(--color-paper);
+  --raised: var(--color-paper-2);
+  --raised-2: var(--color-paper-3);
+  --ink: var(--color-ink);
+  --ink-muted: var(--color-ink-2);
+  --ink-faint: var(--color-muted);
+  --edge: var(--color-rule);
+  --edge-strong: var(--color-rule-2);
 }
 
 @theme {
@@ -152,40 +118,20 @@
   --color-dusk-950: #2a242f;
 
   /* Font stack — loaded via next/font in layout.tsx */
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-dm-serif), Georgia, serif;
-  --font-mono: var(--font-dm-sans), ui-monospace, monospace;
+  --font-sans: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-host-grotesk), ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, monospace;
 }
 
 /* Semantic color utilities (bg-surface, text-ink, border-edge, …) with
  * opacity-modifier support; values flip with the .dark class above. */
 @theme inline {
+  --color-ink: var(--ink);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-raised-2: var(--raised-2);
-  --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-ink-faint: var(--ink-faint);
   --color-edge: var(--edge);
   --color-edge-strong: var(--edge-strong);
-}
-
-/* Prose (legal pages) — one palette, both modes, via semantic tokens.
- * Deliberately unlayered: the typography plugin emits its own .prose
- * defaults inside a cascade layer, and unlayered author CSS must win. */
-.prose {
-  --tw-prose-body: var(--ink-muted);
-  --tw-prose-headings: var(--ink);
-  --tw-prose-lead: var(--ink-muted);
-  --tw-prose-links: var(--ink);
-  --tw-prose-bold: var(--ink);
-  --tw-prose-counters: var(--ink-faint);
-  --tw-prose-bullets: var(--edge-strong);
-  --tw-prose-hr: var(--edge);
-  --tw-prose-quotes: var(--ink);
-  --tw-prose-quote-borders: var(--edge-strong);
-  --tw-prose-captions: var(--ink-faint);
-  --tw-prose-code: var(--ink);
-  --tw-prose-th-borders: var(--edge-strong);
-  --tw-prose-td-borders: var(--edge);
 }

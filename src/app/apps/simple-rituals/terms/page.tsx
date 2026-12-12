@@ -2,7 +2,6 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/FadeIn'
 import { RootLayout } from '@/components/RootLayout'
 
 export const metadata: Metadata = {
@@ -14,13 +13,8 @@ export default function SimpleRitualsTermsPage() {
   return (
     <RootLayout>
       <Container className="mt-24 sm:mt-32">
-        <FadeIn>
+        <div>
           <article className="prose max-w-3xl mx-auto">
-            <p className="text-sm text-neutral-500 mb-4">
-              <Link href="/apps/simple-rituals" className="hover:text-neutral-700">
-                ← Back to Simple Rituals
-              </Link>
-            </p>
             <h1>Simple Rituals Terms of Service</h1>
             <p className="lead">
               <strong>Last updated: August 28, 2026</strong>
@@ -98,7 +92,7 @@ export default function SimpleRitualsTermsPage() {
               See also: <Link href="/terms">General Terms of Service</Link>
             </p>
           </article>
-        </FadeIn>
+        </div>
       </Container>
     </RootLayout>
   )

@@ -28,12 +28,10 @@ const faqs = [
     answer:
       'Your app settings show the export and privacy controls available for that product. For a copy of your data, select Get a copy of my data below; to delete it, select Delete my data.',
   },
-  {
-    question: 'Can I suggest a feature?',
-    answer:
-      'Yes. Choose Share feedback in the request form. Your note goes directly to our support team with the selected app attached.',
-  },
 ]
+
+// The API still accepts "beta" from old links; there is no beta to join now.
+const openCategories = supportCategories.filter(({ value }) => value !== 'beta')
 
 type Status =
   | { kind: 'idle' }
@@ -50,7 +48,7 @@ export function SupportPortal({
 }) {
   const [selectedApp, setSelectedApp] = useState(initialApp ?? apps[0].slug)
   const [category, setCategory] = useState(
-    supportCategories.some(({ value }) => value === initialCategory)
+    openCategories.some(({ value }) => value === initialCategory)
       ? initialCategory!
       : 'help',
   )
@@ -100,18 +98,13 @@ export function SupportPortal({
   return (
     <>
       <section className="relative overflow-hidden border-b border-edge bg-raised-2/50 py-20 sm:py-28">
-        <div className="absolute top-0 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-sage-300/20 blur-3xl" />
         <Container className="relative text-center">
-          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-edge bg-raised px-3 py-1 text-xs font-medium text-ink-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-sage-500" />
-            Human support from the people building the apps
-          </div>
-          <h1 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
+          <h1 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-medium tracking-tight text-ink sm:text-6xl">
             How can we help?
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-ink-muted sm:text-lg">
-            Find a quick answer or send a note straight to our support team. We
-            typically reply within two business days.
+            The apps are closed, but support and data requests are still open.
+            We typically reply within two business days.
           </p>
           <label className="mx-auto mt-9 flex max-w-xl items-center gap-3 rounded-2xl border border-edge-strong bg-raised px-5 shadow-sm transition focus-within:border-sage-500 focus-within:ring-4 focus-within:ring-sage-200/30">
             <span className="text-xl text-ink-faint" aria-hidden="true">
@@ -132,11 +125,8 @@ export function SupportPortal({
       <Container className="py-16 sm:py-24">
         <div className="grid gap-16 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-20">
           <aside>
-            <p className="text-xs font-semibold tracking-widest text-sage-700 uppercase dark:text-sage-300">
+            <h2 className="font-display text-2xl font-semibold text-ink">
               Quick answers
-            </p>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-ink">
-              Start here
             </h2>
             <div className="mt-7 divide-y divide-edge border-y border-edge">
               {filteredFaqs.map(({ question, answer }) => (
@@ -174,15 +164,12 @@ export function SupportPortal({
           </aside>
 
           <section id="contact-support" className="scroll-mt-28">
-            <p className="text-xs font-semibold tracking-widest text-sage-700 uppercase dark:text-sage-300">
-              Contact support
-            </p>
-            <h2 className="mt-3 font-display text-2xl font-semibold text-ink">
+            <h2 className="font-display text-2xl font-semibold text-ink">
               Tell us what&apos;s going on
             </h2>
             <p className="mt-2 text-sm text-ink-muted">
-              Your request is sent directly to Feeling Mindful Labs Support with the
-              selected app attached.
+              Your request is sent directly to Feeling Mindful Labs Support with
+              the selected app attached.
             </p>
 
             {status.kind === 'success' ? (
@@ -261,7 +248,7 @@ export function SupportPortal({
                     onChange={(event) => setCategory(event.target.value)}
                     className="mt-2 w-full rounded-xl border border-edge-strong bg-raised px-4 py-3 text-ink outline-none focus:border-sage-500 focus:ring-4 focus:ring-sage-200/30"
                   >
-                    {supportCategories.map(({ value, label }) => (
+                    {openCategories.map(({ value, label }) => (
                       <option key={value} value={value}>
                         {label}
                       </option>

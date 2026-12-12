@@ -235,3 +235,22 @@ describe('sanitizeEvent', () => {
     expect(sanitizeEvent(null)).toBeNull()
   })
 })
+
+describe('email addresses', () => {
+  it('never leave the browser as link text, in any autocapture field', () => {
+    const address = 'someone@example.com'
+    const result = sanitizeEvent({
+      event: '$autocapture',
+      properties: {
+        token: 'phc_test',
+        $el_text: address,
+        $elements: [{ tag_name: 'a', $el_text: address, attr__title: address }],
+        $elements_chain: `a:text="${address}"attr__href="mailto:${address}"`,
+      },
+    } as unknown as Parameters<typeof sanitizeEvent>[0])
+
+    expect(JSON.stringify(result)).not.toContain(address)
+    expect(result?.properties.$el_text).toBe('[email]')
+    expect(result?.properties.token).toBe('phc_test')
+  })
+})

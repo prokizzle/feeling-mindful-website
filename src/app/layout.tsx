@@ -1,31 +1,20 @@
-import { type Metadata } from 'next'
+import { type Metadata, type Viewport } from 'next'
 import localFont from 'next/font/local'
 
 import '@/styles/tailwind.css'
 
-const dmSans = localFont({
+const hostGrotesk = localFont({
   src: [
-    { path: '../fonts/DM-Sans-400.ttf', weight: '400' },
-    { path: '../fonts/DM-Sans-500.ttf', weight: '500' },
-    { path: '../fonts/DM-Sans-700.ttf', weight: '700' },
+    { path: '../fonts/Host-Grotesk-400.woff2', weight: '400' },
+    { path: '../fonts/Host-Grotesk-500.woff2', weight: '500' },
   ],
-  variable: '--font-dm-sans',
-  display: 'swap',
-})
-
-const dmSerif = localFont({
-  src: '../fonts/DM-Serif-Display-400.ttf',
-  variable: '--font-dm-serif',
+  variable: '--font-host-grotesk',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: {
-    template: '%s - Feeling Mindful Labs',
-    default: 'Feeling Mindful Labs — Home of GoodParts',
-  },
-  description:
-    'Feeling Mindful Labs makes GoodParts, an IFS-informed voice journal, alongside Simple Rituals, CardioEngine, and free community projects.',
+  metadataBase: new URL('https://feelingmindful.com'),
+  title: { template: '%s - Feeling Mindful Labs', default: 'Feeling Mindful Labs' },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '16x16 32x32' },
@@ -35,22 +24,18 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
 }
+
+export const viewport: Viewport = { themeColor: '#0f1214' }
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
+    // "dark" is fixed: the site has one theme, and the kept legal and support
+    // pages pick their dark utilities from this class.
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`h-full bg-surface text-base antialiased ${dmSans.variable} ${dmSerif.variable}`}
+      className={`dark ${hostGrotesk.variable}`}
     >
-      <head>
-        {/* Set theme class before paint to avoid a flash of the wrong mode */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){document.documentElement.classList.add('dark')}})()`,
-          }}
-        />
-      </head>
-      <body className="flex min-h-full flex-col text-ink">{children}</body>
+      <body>{children}</body>
     </html>
   )
 }

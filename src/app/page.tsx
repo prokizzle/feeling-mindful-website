@@ -1,130 +1,62 @@
 import { type Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { Container } from '@/components/Container'
+
 import { RootLayout } from '@/components/RootLayout'
-import {
-  GOODPARTS_APP_STORE_URL,
-  GOODPARTS_PLAY_URL,
-  SIMPLE_RITUALS_STORE_URL,
-} from '@/lib/apps'
-import { ContactSection } from '@/components/ContactSection'
-import { GoodPartsPreview, RitualsPreview } from '@/components/ProductPreview'
-import {
-  AppIdentity,
-  Arrow,
-  CommunityProjects,
-  GoodPartsSteps,
-  StoreActions,
-} from '@/components/ProductMarketing'
+import { closedApps } from '@/lib/legal-links'
+
+const title = 'Feeling Mindful Labs'
+const description =
+  'The Feeling Mindful Labs apps are closed. Former users can still get support, or ask for a copy or deletion of their data.'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Feeling Mindful Labs — Home of GoodParts' },
-  description:
-    'Meet GoodParts, an IFS-informed voice journal for getting to know your inner parts. Thoughtful apps and community projects by Feeling Mindful Labs.',
+  title: { absolute: title },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { title, description, images: ['/og.png'], type: 'website' },
+  twitter: { card: 'summary_large_image', title, description },
 }
 
 export default function Home() {
   return (
     <RootLayout>
-      <Container>
-        <section className="flagship-hero" id="hero">
-          <div className="hero-copy">
-            <h1>
-              Get to know
-              <br />
-              every part
-              <br />
-              of <em>you.</em>
-            </h1>
-            <p className="hero-description">
-              Meet <strong>GoodParts</strong>, a voice journal for your inner
-              world. Speak freely, explore the parts that show up, and notice
-              what connects over time.
-            </p>
-            <div className="hero-actions">
-              <StoreActions
-                appStoreUrl={GOODPARTS_APP_STORE_URL}
-                playUrl={GOODPARTS_PLAY_URL}
-              />
-              <a
-                className="text-link"
-                href="https://goodparts.ai"
-                data-cta="home-hero-goodparts-site"
-              >
-                Visit goodparts.ai <Arrow />
-              </a>
-            </div>
-            <p className="availability">
-              Available now on the App Store for iPhone and on Google Play for
-              Android
-            </p>
-          </div>
-          <GoodPartsPreview />
-        </section>
-        <section className="reflection-section">
-          <div className="section-heading">
-            <h2>
-              A little curiosity.
-              <br />A different conversation.
-            </h2>
-            <p>
-              Some days, you feel pulled in different directions. GoodParts
-              draws on Internal Family Systems (IFS) to help you explore those
-              inner voices with curiosity.
-            </p>
-          </div>
-          <GoodPartsSteps />
-          <p className="quiet-note">
-            A tool for personal reflection. AI observations are suggestions to
-            explore, not diagnoses or a substitute for professional care.
+      <div className="home wrap">
+        <section>
+          <h1>Our apps are closed</h1>
+          <p className="lead">
+            Thank you for using them. You can still get help, or ask for a copy
+            or deletion of your data.
           </p>
-        </section>
-        <section className="rituals-feature" id="simple-rituals">
-          <RitualsPreview />
-          <div className="feature-copy">
-            <AppIdentity
-              name="Simple Rituals"
-              icon="/icons/simple-rituals-icon.png"
-              status="Live"
-            />
-            <h2>
-              Make room for
-              <br />
-              the everyday.
-            </h2>
-            <p>
-              Self-understanding meets daily practice. Simple Rituals helps you
-              shape a manageable rhythm around what matters today.
-            </p>
-            <p>
-              Choose your priorities. Make time for a small ritual. Postpone
-              when you need to. There is always room to begin again.
-            </p>
-            <StoreActions appStoreUrl={SIMPLE_RITUALS_STORE_URL} />
-            <Link
-              href="/apps/simple-rituals"
-              className="text-link"
-              data-cta="home-explore-simple-rituals"
-            >
-              Explore Simple Rituals <Arrow />
+          <div className="actions">
+            <Link href="/support" className="btn btn--primary">
+              Get support
             </Link>
-            <p className="quiet-note">
-              Morning is free. Unlock the full day with a one-time purchase.
-            </p>
+            <Link href="/data-deletion" className="btn">
+              Delete my data
+            </Link>
           </div>
         </section>
-        <CommunityProjects />
-        <section className="founder-note">
-          <h2 className="sr-only">Made with a personal purpose.</h2>
-          <p>
-            I’m Nick, the founder of Feeling Mindful Labs. GoodParts is my main
-            focus. Alongside it, I’m building tools for daily life and giving
-            back through software for my community.
-          </p>
-          <span>Nick · Founder, Feeling Mindful Labs</span>
-        </section>
-      </Container>
-      <ContactSection />
+        <ul role="list" className="closed-apps" aria-label="Closed apps">
+          {closedApps.map((app) => (
+            <li key={app.slug}>
+              <Image src={app.icon} alt="" width={40} height={40} />
+              <h2>{app.name}</h2>
+              <div className="closed-app-links">
+                {app.links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-link"
+                    aria-label={`${app.name}: ${link.label}`}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </RootLayout>
   )
 }
