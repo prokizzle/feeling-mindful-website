@@ -1,5 +1,5 @@
 ## Stack
-Next.js 15 + React 19 + Tailwind CSS v4 + Framer Motion + Firebase + TypeScript
+Next.js 15 + React 19 + Tailwind CSS v4 + TypeScript
 
 ## Build
 - Dev: `npm run dev`
@@ -7,18 +7,16 @@ Next.js 15 + React 19 + Tailwind CSS v4 + Framer Motion + Firebase + TypeScript
 - Lint: `npm run lint`
 
 ## Architecture
-- App config: `src/lib/apps.ts` (single source of truth for all app metadata)
-- Color palette: sage, sand, dawn, dusk (defined in `src/styles/tailwind.css` @theme)
-- Components: `src/components/` (shared), pages in `src/app/`
-- Feedback: Productlane widget (`ProductlaneWidget` component, key in code, signing key in Vercel env)
-- Privacy: Shared `PrivacyPolicy` component, per-app data passed as props
-- Support: support.feelingmindful.com (Productlane portal)
-- Logo: FM continuous-line logomark at `public/images/logos/fm-logomark.png`
+- Closing page for Feeling Mindful Labs, plus the legal and support pages its former app users need. Read `PRODUCT.md` before changing copy
+- Homepage: `src/app/page.tsx`; each app's legal links: `src/lib/legal-links.ts`
+- Design tokens: `src/styles/console/tokens.css`
+- Redirects for closed app, service and contact pages: `next.config.mjs`
+- Privacy: shared `PrivacyPolicy` component, per-app data passed as props
 
-## Apps (5)
-- **Mindfulness**: Good Parts (IFS journaling), Becoming One (IFS meditation), Simple Rituals (routines)
-- **Fitness**: CutEngine (ML fat loss), CardioEngine (HR zone training)
-- App icons sourced from their respective iOS project xcassets in the monorepo
+## Closed apps
+- GoodParts, Becoming One, Simple Rituals, CutEngine and CardioEngine are closed
+- Their privacy, terms and health-data pages, `/support` and `/data-deletion` must stay live
+- `src/lib/apps.ts` is the app list for those two pages and the support API
 
 ## Legal
 - NEVER reference Shanks Awareness Training — legal restriction, completely removed
@@ -32,5 +30,4 @@ Next.js 15 + React 19 + Tailwind CSS v4 + Framer Motion + Firebase + TypeScript
 ## Code Conventions
 - Use `const` not `let`
 - Escape entities in JSX (`&apos;` not `'`)
-- Use sage palette for new pages (not neutral-950)
 - Run `npm run build` before committing — build must pass

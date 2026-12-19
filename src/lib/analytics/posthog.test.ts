@@ -143,7 +143,7 @@ describe('startAnalytics', () => {
     const client = fakeClient()
     startAnalytics(client, 'phc_sample', doc)
     doc.body.innerHTML =
-      '<main><a id="t" class="action-primary" href="https://other.example/x">Go</a></main>'
+      '<main><a id="t" class="btn" href="https://other.example/x">Go</a></main>'
 
     doc
       .getElementById('t')!

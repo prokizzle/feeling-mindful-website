@@ -46,10 +46,17 @@ export type ClickedLink = {
   location: string
 }
 
+/** Where a CTA leads. An email link reports "email", never the address. */
+function ctaDestination(url: URL, pageOrigin: string): string | null {
+  if (url.protocol === 'mailto:') return 'email'
+  if (!/^https?:$/.test(url.protocol)) return null
+  return url.origin === pageOrigin ? url.pathname : url.host
+}
+
 /**
  * The named event a link click sends, if any. A store link anywhere is
  * `app_store_clicked`; any other CTA link is `cta_clicked`. The destination
- * is a same-site path or another host, never a query string. Without an
+ * is a same-site path, another host, or "email", never a query string. Without an
  * explicit data-cta, the id is `<location>:<destination>`.
  */
 export function classifyClick(link: ClickedLink): WebEvent | null {
@@ -66,8 +73,8 @@ export function classifyClick(link: ClickedLink): WebEvent | null {
       properties: { ...store, location: link.location },
     }
   }
-  if (!link.isCta || !/^https?:$/.test(url.protocol)) return null
-  const destination = url.origin === link.pageOrigin ? url.pathname : url.host
+  const destination = ctaDestination(url, link.pageOrigin)
+  if (!link.isCta || !destination) return null
   const cta = link.ctaId?.trim() || `${link.location}:${destination}`
   return { name: 'cta_clicked', properties: { cta, destination } }
 }

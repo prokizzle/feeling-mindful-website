@@ -71,9 +71,29 @@ describe('classifyClick: cta_clicked', () => {
     expect(classifyClick(click({ href: '/privacy' }))).toBeNull()
   })
 
-  it('ignores non-http links', () => {
+  it('reports an email CTA without the address', () => {
     expect(
-      classifyClick(click({ href: 'mailto:someone@example.com', isCta: true })),
+      classifyClick(
+        click({
+          href: 'mailto:someone@example.com?subject=Private',
+          isCta: true,
+        }),
+      ),
+    ).toEqual({
+      name: 'cta_clicked',
+      properties: { cta: 'hero:email', destination: 'email' },
+    })
+  })
+
+  it('ignores an email link that is not a CTA', () => {
+    expect(
+      classifyClick(click({ href: 'mailto:someone@example.com' })),
+    ).toBeNull()
+  })
+
+  it('ignores other non-http links', () => {
+    expect(
+      classifyClick(click({ href: 'tel:+15125550100', isCta: true })),
     ).toBeNull()
   })
 

@@ -8,7 +8,7 @@ import { resolvePosthogHosts } from './posthog-hosts.mjs'
 export const INGEST_PATH = '/ingest'
 
 /** Link classes this site uses for button-styled calls to action. */
-const CTA_CLASSES = ['action-primary', 'action-secondary'] as const
+const CTA_CLASSES = ['btn'] as const
 const LANDMARKS = ['header', 'footer', 'nav', 'main'] as const
 
 /**

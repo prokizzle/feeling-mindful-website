@@ -1,0 +1,57 @@
+/* Homepage: the closing notice beside each app's legal links. */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2xl) var(--gap-columns);
+  padding-block: var(--section-gap);
+}
+.home .lead {
+  max-width: 40ch;
+  margin-top: var(--space-lg);
+  color: var(--color-ink-2);
+}
+.closed-apps {
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  list-style: none;
+}
+.closed-apps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-md);
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.closed-apps img {
+  border-radius: var(--radius-pill);
+}
+.closed-apps h2 {
+  flex: 1 1 9rem;
+  font-size: var(--step-md);
+  letter-spacing: 0;
+}
+.closed-app-links {
+  display: flex;
+  gap: var(--space-md);
+}
+.closed-app-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--step-sm);
+}
+
+@media (max-width: 56rem) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 30rem) {
+  .closed-app-links {
+    flex-basis: 100%;
+    padding-left: calc(40px + var(--space-md));
+  }
+}

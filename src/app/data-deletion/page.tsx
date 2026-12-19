@@ -2,7 +2,6 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/FadeIn'
 import { RootLayout } from '@/components/RootLayout'
 import { apps, SUPPORT_URL } from '@/lib/apps'
 
@@ -14,7 +13,7 @@ export default function DataDeletionPage() {
   return (
     <RootLayout>
       <Container className="mt-24 sm:mt-32 md:mt-40 mb-24">
-        <FadeIn className="max-w-2xl mx-auto">
+        <div className="max-w-2xl mx-auto">
           <h1 className="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
             Request Data Deletion
           </h1>
@@ -182,10 +181,10 @@ export default function DataDeletionPage() {
           </div>
 
           <div className="mt-8 text-sm text-ink-faint">
-            Questions? <Link href="/contact" className="text-ink-muted underline hover:text-ink">Contact us</Link> or visit our{' '}
+            Questions? <a href="mailto:privacy@feelingmindful.com" className="text-ink-muted underline hover:text-ink">Email us</a> or visit our{' '}
             <Link href="/support" className="text-ink-muted underline hover:text-ink">support page</Link>.
           </div>
-        </FadeIn>
+        </div>
       </Container>
     </RootLayout>
   )

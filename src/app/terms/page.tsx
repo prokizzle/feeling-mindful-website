@@ -2,7 +2,6 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/FadeIn'
 import { RootLayout } from '@/components/RootLayout'
 
 export const metadata: Metadata = {
@@ -20,7 +19,7 @@ export default function TermsPage() {
   return (
     <RootLayout>
       <Container className="mt-24 sm:mt-32 mb-24">
-        <FadeIn>
+        <div>
           <article className="prose max-w-3xl mx-auto">
             <h1>Terms of Service</h1>
             <p className="lead">
@@ -239,7 +238,7 @@ export default function TermsPage() {
               </a>
             </p>
           </article>
-        </FadeIn>
+        </div>
       </Container>
     </RootLayout>
   )

@@ -28,9 +28,24 @@ const nextConfig = {
         destination: '/:path',
         permanent: true,
       },
+      // The app and service pages closed with the apps. Each app's privacy,
+      // terms and health-data pages stay live: former users still need them.
+      ...[
+        '/apps',
+        '/apps/good-parts',
+        '/apps/simple-rituals',
+        '/apps/cardioengine',
+        '/apps/becoming-one',
+        '/apps/cutengine',
+      ].map((source) => ({ source, destination: '/', permanent: false })),
       {
-        source: '/services',
-        destination: '/services/hermes',
+        source: '/services/:path*',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/contact',
+        destination: '/support',
         permanent: false,
       },
       {

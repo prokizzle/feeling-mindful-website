@@ -1,7 +1,6 @@
 import { type ReactNode } from 'react'
 
 import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/FadeIn'
 import { RootLayout } from '@/components/RootLayout'
 
 interface PrivacyPolicyProps {
@@ -69,7 +68,7 @@ export function PrivacyPolicy({
   return (
     <RootLayout>
       <Container className="mt-24 sm:mt-32 md:mt-40 mb-24">
-        <FadeIn className="prose mx-auto max-w-3xl">
+        <div className="prose mx-auto max-w-3xl">
           <h1 className="font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
             Privacy Policy — {appName}
           </h1>
@@ -286,7 +285,7 @@ export function PrivacyPolicy({
             If you have questions about this Privacy Policy, contact us at:{' '}
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-ink-muted hover:text-ink">{CONTACT_EMAIL}</a>
           </p>
-        </FadeIn>
+        </div>
       </Container>
     </RootLayout>
   )

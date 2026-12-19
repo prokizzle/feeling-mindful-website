@@ -2,7 +2,6 @@ import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
-import { FadeIn } from '@/components/FadeIn'
 import { RootLayout } from '@/components/RootLayout'
 
 /**
@@ -37,7 +36,7 @@ export default function BecomingOneConsumerHealthPrivacy() {
   return (
     <RootLayout>
       <Container className="mt-24 sm:mt-32 mb-24">
-        <FadeIn>
+        <div>
           <article className="prose max-w-3xl mx-auto">
             <h1>Consumer Health Data Privacy Policy</h1>
             <p className="lead">
@@ -208,7 +207,7 @@ export default function BecomingOneConsumerHealthPrivacy() {
               . We do not unlawfully discriminate against you for exercising these rights.
             </p>
           </article>
-        </FadeIn>
+        </div>
       </Container>
     </RootLayout>
   )

@@ -155,6 +155,18 @@ export function sanitizeElementsChain(chain: unknown): unknown {
   )
 }
 
+const EMAIL = /[^\s"'<>()=:,;@]+@[^\s"'<>()=:,;@]+\.[a-z]{2,}/gi
+
+/** Replaces email addresses in any string, however deeply it is nested. */
+export function redactEmails(value: unknown): unknown {
+  if (typeof value === 'string') return value.replace(EMAIL, '[email]')
+  if (Array.isArray(value)) return value.map(redactEmails)
+  if (!value || typeof value !== 'object') return value
+  return Object.fromEntries(
+    Object.entries(value).map(([key, nested]) => [key, redactEmails(nested)]),
+  )
+}
+
 /** Whether a property may leave the browser at all, judged by its key. */
 export function isAllowedPropertyKey(key: string): boolean {
   if (DROPPED_SDK_KEYS.has(key)) return false
@@ -184,7 +196,8 @@ const SANITIZERS: ReadonlyArray<[string, (value: unknown) => unknown]> = [
 /**
  * The last check before an event leaves the browser: keeps only SDK,
  * campaign (utm_*) and named-event properties, trims every URL to its path
- * and campaign parameters, and turns off IP-based location lookup.
+ * and campaign parameters, redacts email addresses, and turns off IP-based
+ * location lookup.
  */
 export function sanitizeEvent(
   event: CaptureResult | null,
@@ -211,5 +224,7 @@ export function sanitizeEvent(
   // The policy promises no IP-based location lookup; enforce it per event
   // rather than relying on the project setting alone.
   properties.$geoip_disable = true
-  return { ...event, properties: properties as CaptureResult['properties'] }
+  // Autocapture records link text, and some links show an address.
+  const redacted = redactEmails(properties) as CaptureResult['properties']
+  return { ...event, properties: redacted }
 }
